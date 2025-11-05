@@ -1,0 +1,12 @@
+flask==3.0.0
+flask-cors==4.0.0
+requests==2.31.0
+youtube-search-python==1.6.6
+flask
+flask-cors
+requests
+youtube-search-python
+flask
+flask-cors
+requests
+werkzeug

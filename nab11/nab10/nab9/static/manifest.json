@@ -1,0 +1,29 @@
+{
+  "name": "SABAIJAI - ผู้ช่วยสุขภาพจิตอัจฉริยะ",
+  "short_name": "SABAIJAI",
+  "description": "ระบบดูแลสุขภาพจิตอัจฉริยะ พร้อมแบบประเมิน AI และกิจกรรมผ่อนคลาย",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#1e3a8a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["health", "lifestyle", "medical"],
+  "lang": "th",
+  "dir": "ltr",
+  "scope": "/",
+  "prefer_related_applications": false
+}

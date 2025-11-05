@@ -1,0 +1,582 @@
+[
+  {
+    "timestamp": "2025-11-05T10:00:33.264812",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:01:06.957615",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:01:21.244471",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 7
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:04:34.752783",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:05:01.907224",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 12
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:08:38.627872",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 20,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:08:55.108220",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 7,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:09:19.089806",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:09:31.603078",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 13,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:17:41.966048",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:17:46.993388",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 8,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:17:54.402950",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 12,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:18:35.682361",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 8,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:19:41.780003",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:19:55.974812",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:20:22.327135",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:42:15.974842",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:43:33.679476",
+    "username": "rain",
+    "action": "chat",
+    "details": {
+      "prompt_length": 14,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:43:50.560897",
+    "username": "rain",
+    "action": "chat",
+    "details": {
+      "prompt_length": 3,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:44:08.990317",
+    "username": "rain",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:45:08.555651",
+    "username": "rain",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:47:00.065717",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:47:18.727574",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 15,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:47:27.598662",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 4,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:48:47.525769",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 17,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:49:06.259290",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 10,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:49:28.327882",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 10,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T10:51:10.842478",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T12:41:33.687566",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T12:50:34.229349",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:19:28.651936",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:19:51.914760",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "all"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:20:01.817208",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 23,
+      "mode": "all"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:22:37.064040",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:22:44.717027",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:22:52.262587",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 23,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:26:08.149885",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 23,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:26:38.793648",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 23,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:26:46.931984",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 5,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:28:07.480898",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 5,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:29:18.763493",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 28,
+      "mode": "quality"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:50:46.035030",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "auto"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:50:54.409868",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 23,
+      "mode": "auto"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:51:13.757967",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 14,
+      "mode": "auto"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:53:56.897574",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 26,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:59:35.065518",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 12,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T13:59:57.025854",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 23,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:00:09.974538",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:00:16.485436",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 4,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:00:41.805243",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:00:59.161182",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:03:09.771412",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 10,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:06:29.869517",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 8,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T14:12:15.428845",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 4,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:16:33.035327",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "ultra_fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:18:58.529205",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "ultra_fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:19:21.878321",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 9,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:51:34.445566",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 6,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:51:58.939250",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 10,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:53:37.737933",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 5,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T15:54:24.554610",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 10,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T16:14:29.998096",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 5,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T16:26:42.045369",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 7,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T16:32:35.871924",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  },
+  {
+    "timestamp": "2025-11-05T16:57:38.740605",
+    "username": "anonymous",
+    "action": "chat",
+    "details": {
+      "prompt_length": 18,
+      "mode": "fast"
+    }
+  }
+]
