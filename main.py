@@ -1211,7 +1211,14 @@ def register():
             "assessments": {},
             "mood_diary": [],
             "checkin_data": [],
-            "sleep_data": []
+            "sleep_data": [],
+            "streak_data": {
+                "current_streak": 0,
+                "longest_streak": 0,
+                "total_days": 0,
+                "last_checkin": None,
+                "streak_history": []
+            }
         }
     }
     
@@ -1254,8 +1261,25 @@ def login():
             "assessments": {},
             "mood_diary": [],
             "checkin_data": [],
-            "sleep_data": []
+            "sleep_data": [],
+            "streak_data": {
+                "current_streak": 0,
+                "longest_streak": 0,
+                "total_days": 0,
+                "last_checkin": None,
+                "streak_history": []
+            }
         }
+    else:
+        # ตรวจสอบว่ามี streak_data หรือไม่ (สำหรับ user ที่สร้างก่อน feature นี้)
+        if "streak_data" not in users[username]["user_data"]:
+            users[username]["user_data"]["streak_data"] = {
+                "current_streak": 0,
+                "longest_streak": 0,
+                "total_days": 0,
+                "last_checkin": None,
+                "streak_history": []
+            }
     
     save_users(users)
     
@@ -1974,24 +1998,28 @@ def get_hospitals():
 # === API: ไดอารี่อารมณ์ ===
 @app.route('/api/mood', methods=['GET', 'POST'])
 def handle_mood():
-    mood_path = os.path.join(BASE_DIR, 'mood.json')
+    if not session.get('logged_in'):
+        return jsonify({"error": "กรุณาเข้าสู่ระบบก่อน"}), 401
+    
+    username = session.get('username')
+    users = load_users()
+    
+    if username not in users:
+        return jsonify({"error": "ไม่พบข้อมูลผู้ใช้"}), 404
 
     if request.method == 'GET':
-        if os.path.exists(mood_path):
-            with open(mood_path, 'r', encoding='utf-8') as f:
-                return jsonify(json.load(f))
-        return jsonify([])
+        mood_data = users[username].get("user_data", {}).get("mood_diary", [])
+        return jsonify(mood_data)
 
     elif request.method == 'POST':
         data = request.json
-        if not os.path.exists(mood_path):
-            mood_data = []
-        else:
-            with open(mood_path, 'r', encoding='utf-8') as f:
-                mood_data = json.load(f)
-        mood_data.append(data)
-        with open(mood_path, 'w', encoding='utf-8') as f:
-            json.dump(mood_data, f, ensure_ascii=False, indent=2)
+        if "user_data" not in users[username]:
+            users[username]["user_data"] = {}
+        if "mood_diary" not in users[username]["user_data"]:
+            users[username]["user_data"]["mood_diary"] = []
+        
+        users[username]["user_data"]["mood_diary"].append(data)
+        save_users(users)
         return jsonify({"status": "success"})
 
 # === API: การตั้งค่า ===
@@ -2014,35 +2042,41 @@ def handle_settings():
 # === API: Streak Counter (นับวันติดต่อกัน) ===
 @app.route('/api/streak', methods=['GET', 'POST'])
 def handle_streak():
-    streak_path = os.path.join(BASE_DIR, 'streak.json')
+    if not session.get('logged_in'):
+        return jsonify({"error": "กรุณาเข้าสู่ระบบก่อน"}), 401
+    
+    username = session.get('username')
+    users = load_users()
+    
+    if username not in users:
+        return jsonify({"error": "ไม่พบข้อมูลผู้ใช้"}), 404
     
     if request.method == 'GET':
-        if os.path.exists(streak_path):
-            with open(streak_path, 'r', encoding='utf-8') as f:
-                return jsonify(json.load(f))
-        return jsonify({
+        streak_data = users[username].get("user_data", {}).get("streak_data", {
             "current_streak": 0,
             "longest_streak": 0,
             "total_days": 0,
             "last_checkin": None,
             "streak_history": []
         })
+        return jsonify(streak_data)
     
     elif request.method == 'POST':
         data = request.json
         action = data.get("action", "checkin")
         
-        if os.path.exists(streak_path):
-            with open(streak_path, 'r', encoding='utf-8') as f:
-                streak_data = json.load(f)
-        else:
-            streak_data = {
+        if "user_data" not in users[username]:
+            users[username]["user_data"] = {}
+        if "streak_data" not in users[username]["user_data"]:
+            users[username]["user_data"]["streak_data"] = {
                 "current_streak": 0,
                 "longest_streak": 0,
                 "total_days": 0,
                 "last_checkin": None,
                 "streak_history": []
             }
+        
+        streak_data = users[username]["user_data"]["streak_data"]
         
         if action == "checkin":
             today = datetime.now().strftime("%Y-%m-%d")
@@ -2072,30 +2106,34 @@ def handle_streak():
                     "streak": streak_data["current_streak"]
                 })
         
-        with open(streak_path, 'w', encoding='utf-8') as f:
-            json.dump(streak_data, f, ensure_ascii=False, indent=2)
+        users[username]["user_data"]["streak_data"] = streak_data
+        save_users(users)
         
         return jsonify({"status": "success", "data": streak_data})
 
 # === API: Daily Check-in (ตรวจสอบรายวัน) ===
 @app.route('/api/checkin', methods=['GET', 'POST'])
 def handle_checkin():
-    checkin_path = os.path.join(BASE_DIR, 'checkin.json')
+    if not session.get('logged_in'):
+        return jsonify({"error": "กรุณาเข้าสู่ระบบก่อน"}), 401
+    
+    username = session.get('username')
+    users = load_users()
+    
+    if username not in users:
+        return jsonify({"error": "ไม่พบข้อมูลผู้ใช้"}), 404
     
     if request.method == 'GET':
-        if os.path.exists(checkin_path):
-            with open(checkin_path, 'r', encoding='utf-8') as f:
-                return jsonify(json.load(f))
-        return jsonify([])
+        checkin_data = users[username].get("user_data", {}).get("checkin_data", [])
+        return jsonify(checkin_data)
     
     elif request.method == 'POST':
         data = request.json
         
-        if os.path.exists(checkin_path):
-            with open(checkin_path, 'r', encoding='utf-8') as f:
-                checkin_data = json.load(f)
-        else:
-            checkin_data = []
+        if "user_data" not in users[username]:
+            users[username]["user_data"] = {}
+        if "checkin_data" not in users[username]["user_data"]:
+            users[username]["user_data"]["checkin_data"] = []
         
         checkin_entry = {
             "date": datetime.now().strftime("%Y-%m-%d"),
@@ -2107,10 +2145,8 @@ def handle_checkin():
             "note": data.get("note", "")
         }
         
-        checkin_data.append(checkin_entry)
-        
-        with open(checkin_path, 'w', encoding='utf-8') as f:
-            json.dump(checkin_data, f, ensure_ascii=False, indent=2)
+        users[username]["user_data"]["checkin_data"].append(checkin_entry)
+        save_users(users)
         
         return jsonify({"status": "success", "data": checkin_entry})
 
@@ -2139,22 +2175,26 @@ def get_checkin_questions():
 # === API: Sleep Tracker (บันทึกการนอน) ===
 @app.route('/api/sleep', methods=['GET', 'POST'])
 def handle_sleep():
-    sleep_path = os.path.join(BASE_DIR, 'sleep.json')
+    if not session.get('logged_in'):
+        return jsonify({"error": "กรุณาเข้าสู่ระบบก่อน"}), 401
+    
+    username = session.get('username')
+    users = load_users()
+    
+    if username not in users:
+        return jsonify({"error": "ไม่พบข้อมูลผู้ใช้"}), 404
     
     if request.method == 'GET':
-        if os.path.exists(sleep_path):
-            with open(sleep_path, 'r', encoding='utf-8') as f:
-                return jsonify(json.load(f))
-        return jsonify([])
+        sleep_data = users[username].get("user_data", {}).get("sleep_data", [])
+        return jsonify(sleep_data)
     
     elif request.method == 'POST':
         data = request.json
         
-        if os.path.exists(sleep_path):
-            with open(sleep_path, 'r', encoding='utf-8') as f:
-                sleep_data = json.load(f)
-        else:
-            sleep_data = []
+        if "user_data" not in users[username]:
+            users[username]["user_data"] = {}
+        if "sleep_data" not in users[username]["user_data"]:
+            users[username]["user_data"]["sleep_data"] = []
         
         sleep_time = data.get("sleep_time")
         wake_time = data.get("wake_time")
@@ -2182,53 +2222,46 @@ def handle_sleep():
             "note": data.get("note", "")
         }
         
-        sleep_data.append(sleep_entry)
-        
-        with open(sleep_path, 'w', encoding='utf-8') as f:
-            json.dump(sleep_data, f, ensure_ascii=False, indent=2)
+        users[username]["user_data"]["sleep_data"].append(sleep_entry)
+        save_users(users)
         
         return jsonify({"status": "success", "data": sleep_entry})
 
 # === API: Progress Dashboard (กราฟความคืบหน้า) ===
 @app.route('/api/progress', methods=['GET'])
 def get_progress():
-    mood_path = os.path.join(BASE_DIR, 'mood.json')
-    checkin_path = os.path.join(BASE_DIR, 'checkin.json')
-    sleep_path = os.path.join(BASE_DIR, 'sleep.json')
-    streak_path = os.path.join(BASE_DIR, 'streak.json')
+    if not session.get('logged_in'):
+        return jsonify({"error": "กรุณาเข้าสู่ระบบก่อน"}), 401
+    
+    username = session.get('username')
+    users = load_users()
+    user = users.get(username, {})
+    user_data = user.get("user_data", {})
     
     progress_data = {
-        "mood": [],
-        "checkin": [],
-        "sleep": [],
-        "streak": {},
+        "mood": user_data.get("mood_diary", []),
+        "checkin": user_data.get("checkin_data", []),
+        "sleep": user_data.get("sleep_data", []),
+        "streak": user_data.get("streak_data", {
+            "current_streak": 0,
+            "longest_streak": 0,
+            "total_days": 0,
+            "last_checkin": None,
+            "streak_history": []
+        }),
         "insights": []
     }
     
-    if os.path.exists(mood_path):
-        with open(mood_path, 'r', encoding='utf-8') as f:
-            progress_data["mood"] = json.load(f)
-    
-    if os.path.exists(checkin_path):
-        with open(checkin_path, 'r', encoding='utf-8') as f:
-            progress_data["checkin"] = json.load(f)
-    
-    if os.path.exists(sleep_path):
-        with open(sleep_path, 'r', encoding='utf-8') as f:
-            progress_data["sleep"] = json.load(f)
-    
-    if os.path.exists(streak_path):
-        with open(streak_path, 'r', encoding='utf-8') as f:
-            progress_data["streak"] = json.load(f)
-    
     if progress_data["checkin"]:
         recent_checkins = progress_data["checkin"][-7:]
-        avg_mood = sum(["😊 ดีมาก", "🙂 ดี", "😐 ปกติ", "😔 แย่", "😢 แย่มาก"].index(c.get("mood", "😐 ปกติ")) for c in recent_checkins if c.get("mood")) / len(recent_checkins) if recent_checkins else 2
-        
-        if avg_mood < 1.5:
-            progress_data["insights"].append("🎉 อารมณ์ของคุณดีขึ้นมากในสัปดาห์นี้!")
-        elif avg_mood > 3.5:
-            progress_data["insights"].append("💙 อารมณ์ดูจะไม่ค่อยดีนะ ลองพักผ่อนหรือทำกิจกรรมที่ชอบดูนะ")
+        valid_moods = [c for c in recent_checkins if c.get("mood")]
+        if valid_moods:
+            avg_mood = sum(["😊 ดีมาก", "🙂 ดี", "😐 ปกติ", "😔 แย่", "😢 แย่มาก"].index(c.get("mood", "😐 ปกติ")) for c in valid_moods) / len(valid_moods)
+            
+            if avg_mood < 1.5:
+                progress_data["insights"].append("🎉 อารมณ์ของคุณดีขึ้นมากในสัปดาห์นี้!")
+            elif avg_mood > 3.5:
+                progress_data["insights"].append("💙 อารมณ์ดูจะไม่ค่อยดีนะ ลองพักผ่อนหรือทำกิจกรรมที่ชอบดูนะ")
     
     if progress_data["sleep"]:
         recent_sleep = progress_data["sleep"][-7:]

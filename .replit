@@ -1,4 +1,8 @@
 modules = ["python-3.11"]
+
+[nix]
+channel = "stable-25_05"
+
 [workflows]
 runButton = "Project"
 
@@ -9,30 +13,20 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "workflow.run"
-args = "sabaijai"
+args = "sabaijai-app"
 
 [[workflows.workflow]]
-name = "sabaijai"
+name = "sabaijai-app"
 author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "cd nab10/nab9 && python main.py"
+args = "python main.py"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
 outputType = "webview"
 
-[nix]
-channel = "stable-25_05"
-
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 39687
-externalPort = 3000
-
-[agent]
-expertMode = true

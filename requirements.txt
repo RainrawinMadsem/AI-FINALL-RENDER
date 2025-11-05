@@ -10,3 +10,8 @@ flask
 flask-cors
 requests
 werkzeug
+flask
+flask-cors
+requests
+werkzeug
+youtube-search-python
