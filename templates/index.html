@@ -3111,7 +3111,7 @@ html += `<div class="message-header">
 }
 // NEW: ตรวจจับและจัดรูปแบบ Citation แบบสวยงาม
 let messageContent = content.replace(/\n/g, '<br>');
-const citationRegex = /📚\s*\*\*อ้างอิง\*\*:\s*(.+?)(?:<br>|$)/gi;
+const citationRegex = /💖\s*\*\*ข้อมูลจาก\*\*:\s*(.+?)(?:<br>|$)/gi;
 messageContent = messageContent.replace(citationRegex, (match, sources) => {
 const sourceList = sources.split(',').map(s => s.trim());
 const badges = sourceList.map(source => {
@@ -3119,8 +3119,8 @@ return `<a href="https://www.google.com/search?q=${encodeURIComponent(source)}" 
 }).join('');
 return `<div class="message-reference">
 <div class="message-reference-header">
-<i data-feather="book-open" style="width:15px; height:15px;"></i>
-<span>แหล่งอ้างอิง</span>
+<i data-feather="heart" style="width:15px; height:15px;"></i>
+<span>แหล่งที่มา 💝</span>
 </div>
 <div class="message-reference-sources">${badges}</div>
 </div>`;
@@ -3263,19 +3263,19 @@ const data = await res.json();
 if (data.response_type === 'music' && data.data?.videoId) {
   const videoId = data.data.videoId;
   const musicTitle = data.data.title || 'เพลงผ่อนคลาย';
-  const musicMessage = `🎵 ${musicTitle}\n\nเพลงนี้จะช่วยให้คุณผ่อนคลาย ลดความเครียด และสร้างสมาธิได้ดีค่ะ คุณสามารถปรับระดับเสียงหรือข้ามไปเพลงถัดไปได้จากตัวเล่นด้านล่างนะคะ\n\n📚 **อ้างอิง**: การฟังเพลงผ่อนคลายช่วยลดระดับคอร์ติซอล (ฮอร์โมนความเครียด) และเพิ่มสารโดปามีนในสมอง - American Psychological Association, WHO Mental Health Guidelines`;
+  const musicMessage = `🎵 ${musicTitle}\n\nเพลงนี้จะช่วยให้คุณผ่อนคลาย ลดความเครียด และสร้างสมาธิได้ดีค่ะ คุณสามารถปรับระดับเสียงหรือข้ามไปเพลงถัดไปได้จากตัวเล่นด้านล่างนะคะ\n\n💖 **ข้อมูลจาก**: การฟังเพลงผ่อนคลายช่วยลดระดับคอร์ติซอล (ฮอร์โมนความเครียด) และเพิ่มสารโดปามีนในสมอง - American Psychological Association, WHO Mental Health Guidelines`;
   appendMessage('bot', musicMessage, videoId);
   state.conversationHistory.push({ role: 'assistant', parts: [{ text: `เปิดเพลง: ${musicTitle}` }] });
 } else {
   let responseText = data.response || 'ขออภัยค่ะ หนูไม่แน่ใจเรื่องนี้';
   // NEW: เพิ่มอ้างอิงอัตโนมัติสำหรับหัวข้อสำคัญ
-  if (!responseText.includes('อ้างอิง')) {
+  if (!responseText.includes('ข้อมูลจาก')) {
     if (messageText.includes('ซึมเศร้า')) {
-      responseText += '\n\n📚 **อ้างอิง**: กรมสุขภาพจิต, WHO, ศิริราชสุขภาพจิต';
+      responseText += '\n\n💖 **ข้อมูลจาก**: กรมสุขภาพจิต, WHO, ศิริราชสุขภาพจิต';
     } else if (messageText.includes('วิตกกังวล') || messageText.includes('กังวล')) {
-      responseText += '\n\n📚 **อ้างอิง**: WHO Anxiety Disorders Fact Sheet, กรมสุขภาพจิต';
+      responseText += '\n\n💖 **ข้อมูลจาก**: WHO Anxiety Disorders Fact Sheet, กรมสุขภาพจิต';
     } else if (messageText.includes('นอนไม่หลับ') || messageText.includes('การนอน')) {
-      responseText += '\n\n📚 **อ้างอิง**: National Sleep Foundation, WHO Mental Health';
+      responseText += '\n\n💖 **ข้อมูลจาก**: National Sleep Foundation, WHO Mental Health';
     }
   }
   const videoId = data.data?.videoId || null;
