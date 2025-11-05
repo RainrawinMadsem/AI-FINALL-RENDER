@@ -3342,6 +3342,16 @@ gameContent.innerHTML = ''; // ล้างเนื้อหาเกม
 }
 }
 }
+function showSection(section) {
+if (section === 'profile') {
+// ปิด modal ทั้งหมดก่อน
+document.querySelectorAll('.modal-overlay.active').forEach(m => {
+closeModal(m.id);
+});
+// เปิด auth-modal
+openModal('auth-modal');
+}
+}
 function applySettings(settings) {
 if (settings.darkMode) {
 document.body.classList.add('dark-mode');
@@ -4030,6 +4040,20 @@ async function renderStreakUI() {
 const ui = document.getElementById('streak-ui');
 try {
 const response = await fetch('/api/streak');
+if (response.status === 401) {
+ui.innerHTML = `
+<div style="text-align: center; padding: 40px;">
+<div style="font-size: 4rem; margin-bottom: 20px;">🔒</div>
+<h4 style="margin-bottom: 15px;">กรุณาลงชื่อเข้าใช้งาน</h4>
+<p style="color: var(--color-text-secondary); margin-bottom: 20px;">คุณต้องลงชื่อเข้าใช้เพื่อเข้าถึงฟีเจอร์นี้</p>
+<button class="assessment-choice-btn" onclick="showSection('profile')">
+<i data-feather="log-in" style="width:18px; margin-right: 8px;"></i>ไปหน้าเข้าสู่ระบบ
+</button>
+</div>
+`;
+feather.replace();
+return;
+}
 const streakData = await response.json();
 ui.innerHTML = `
 <div style="text-align: center; padding: 20px;">
@@ -4077,6 +4101,15 @@ method: 'POST',
 headers: {'Content-Type': 'application/json'},
 body: JSON.stringify({action: 'checkin'})
 });
+if (response.status === 401) {
+Swal.fire({
+icon: 'warning',
+title: 'กรุณาลงชื่อเข้าใช้',
+text: 'คุณต้องลงชื่อเข้าใช้เพื่อใช้ฟีเจอร์นี้',
+confirmButtonText: 'ไปหน้าเข้าสู่ระบบ'
+}).then(() => showSection('profile'));
+return;
+}
 const result = await response.json();
 if (result.status === 'success') {
 const streak = result.data.current_streak;
@@ -4101,6 +4134,20 @@ try {
 const questionsResp = await fetch('/api/checkin/questions');
 const questions = await questionsResp.json();
 const historyResp = await fetch('/api/checkin');
+if (historyResp.status === 401) {
+ui.innerHTML = `
+<div style="text-align: center; padding: 40px;">
+<div style="font-size: 4rem; margin-bottom: 20px;">🔒</div>
+<h4 style="margin-bottom: 15px;">กรุณาลงชื่อเข้าใช้งาน</h4>
+<p style="color: var(--color-text-secondary); margin-bottom: 20px;">คุณต้องลงชื่อเข้าใช้เพื่อเข้าถึงฟีเจอร์นี้</p>
+<button class="assessment-choice-btn" onclick="showSection('profile')">
+<i data-feather="log-in" style="width:18px; margin-right: 8px;"></i>ไปหน้าเข้าสู่ระบบ
+</button>
+</div>
+`;
+feather.replace();
+return;
+}
 const history = await historyResp.json();
 const today = new Date().toISOString().split('T')[0];
 const todayCheckin = history.find(c => c.date === today);
@@ -4176,6 +4223,15 @@ sleep_quality: sleepQuality.value,
 note: note
 })
 });
+if (response.status === 401) {
+Swal.fire({
+icon: 'warning',
+title: 'กรุณาลงชื่อเข้าใช้',
+text: 'คุณต้องลงชื่อเข้าใช้เพื่อใช้ฟีเจอร์นี้',
+confirmButtonText: 'ไปหน้าเข้าสู่ระบบ'
+}).then(() => showSection('profile'));
+return;
+}
 const result = await response.json();
 if (result.status === 'success') {
 await updateStreak();
@@ -4192,6 +4248,20 @@ async function renderSleepUI() {
 const ui = document.getElementById('sleep-ui');
 try {
 const response = await fetch('/api/sleep');
+if (response.status === 401) {
+ui.innerHTML = `
+<div style="text-align: center; padding: 40px;">
+<div style="font-size: 4rem; margin-bottom: 20px;">🔒</div>
+<h4 style="margin-bottom: 15px;">กรุณาลงชื่อเข้าใช้งาน</h4>
+<p style="color: var(--color-text-secondary); margin-bottom: 20px;">คุณต้องลงชื่อเข้าใช้เพื่อเข้าถึงฟีเจอร์นี้</p>
+<button class="assessment-choice-btn" onclick="showSection('profile')">
+<i data-feather="log-in" style="width:18px; margin-right: 8px;"></i>ไปหน้าเข้าสู่ระบบ
+</button>
+</div>
+`;
+feather.replace();
+return;
+}
 const sleepData = await response.json();
 const recent = sleepData.slice(-7);
 const avgDuration = recent.length > 0 ? (recent.reduce((sum, s) => sum + (s.duration || 0), 0) / recent.length).toFixed(1) : 0;
@@ -4285,6 +4355,15 @@ quality: quality.value,
 note: note
 })
 });
+if (response.status === 401) {
+Swal.fire({
+icon: 'warning',
+title: 'กรุณาลงชื่อเข้าใช้',
+text: 'คุณต้องลงชื่อเข้าใช้เพื่อใช้ฟีเจอร์นี้',
+confirmButtonText: 'ไปหน้าเข้าสู่ระบบ'
+}).then(() => showSection('profile'));
+return;
+}
 const result = await response.json();
 if (result.status === 'success') {
 Swal.fire('สำเร็จ!', `บันทึกการนอนแล้ว (${result.data.duration} ชม.) 😴`, 'success');
@@ -4300,6 +4379,20 @@ async function renderProgressUI() {
 const ui = document.getElementById('progress-ui');
 try {
 const response = await fetch('/api/progress');
+if (response.status === 401) {
+ui.innerHTML = `
+<div style="text-align: center; padding: 40px;">
+<div style="font-size: 4rem; margin-bottom: 20px;">🔒</div>
+<h4 style="margin-bottom: 15px;">กรุณาลงชื่อเข้าใช้งาน</h4>
+<p style="color: var(--color-text-secondary); margin-bottom: 20px;">คุณต้องลงชื่อเข้าใช้เพื่อเข้าถึงฟีเจอร์นี้</p>
+<button class="assessment-choice-btn" onclick="showSection('profile')">
+<i data-feather="log-in" style="width:18px; margin-right: 8px;"></i>ไปหน้าเข้าสู่ระบบ
+</button>
+</div>
+`;
+feather.replace();
+return;
+}
 const data = await response.json();
 const recentCheckins = data.checkin.slice(-14);
 const recentSleep = data.sleep.slice(-14);
@@ -5687,6 +5780,13 @@ function updateUIForLoggedIn(username, loginCount = 0) {
   document.getElementById('logged-in-username').textContent = username;
   const badge = loginCount > 0 ? `<span class="verified-badge" title="ล็อกอินครั้งที่ ${loginCount}">✓ ${loginCount}</span>` : `<span class="verified-badge" title="บัญชียืนยันแล้ว">✓</span>`;
   document.getElementById('user-name-display-sidebar').innerHTML = `${username} ${badge}`;
+  
+  // Reload UI ของฟังชั่นที่ต้อง login เพื่อโหลดข้อมูลของผู้ใช้
+  if (typeof renderStreakUI === 'function') renderStreakUI();
+  if (typeof renderCheckinUI === 'function') renderCheckinUI();
+  if (typeof renderSleepUI === 'function') renderSleepUI();
+  if (typeof renderProgressUI === 'function') renderProgressUI();
+  
   feather.replace();
 }
 
@@ -5720,6 +5820,12 @@ function updateUIForLoggedOut() {
   // ล้างแชท
   chatWindow.innerHTML = '';
   appendMessage('bot', `สวัสดีค่ะ! หนูชื่อ '${state.settings.aiName}' 💖<br>ยินดีต้อนรับค่ะ`);
+  
+  // Reload UI ของฟังชั่นที่ต้อง login เพื่อแสดงข้อความ "กรุณาล็อกอิน"
+  if (typeof renderStreakUI === 'function') renderStreakUI();
+  if (typeof renderCheckinUI === 'function') renderCheckinUI();
+  if (typeof renderSleepUI === 'function') renderSleepUI();
+  if (typeof renderProgressUI === 'function') renderProgressUI();
   
   saveState();
   feather.replace();
